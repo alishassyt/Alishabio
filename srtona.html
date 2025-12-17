@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Komórka roślinna – Biologia</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green-dark: #1b4332;
+    --green-main: #2d6a4f;
+    --green-light: #95d5b2;
+    --accent: #74c69d;
+    --bg: #f8f9fa;
+    --text: #333;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: #bbb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* SLIDE */
+.slide {
+    width: 1280px;
+    height: 720px;
+    background: white;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+    animation: fadeIn 1.2s ease-out;
+}
+
+/* LEFT */
+.left {
+    flex: 1;
+    background: linear-gradient(160deg, #edf6f3, #ffffff);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.cell {
+    width: 420px;
+    height: 420px;
+    background: #e9f5ef;
+    border: 10px solid var(--green-main);
+    border-radius: 50%;
+    position: relative;
+    animation: float 6s ease-in-out infinite;
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.08);
+
+}
+
+
+/* ORGANELLES */
+.organelle {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: #222;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.organelle:hover {
+    transform: scale(1.15);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* NUCLEUS */
+.nucleus {
+    width: 85px;
+    height: 85px;
+    background: #c77dff;
+    border-radius: 50%;
+    top: 55px;
+    left: 60px;
+}
+
+/* VACUOLE */
+.vacuole {
+    width: 200px;
+    height: 220px;
+    background: #90dbf4;
+    border-radius: 45% 55% 50% 50%;
+    top: 130px;
+    right: 35px;
+    font-size: 12px;
+}
+
+/* CHLOROPLASTS */
+.chloroplast {
+    width: 65px;
+    height: 32px;
+    background: #70e000;
+    border-radius: 50px;
+}
+
+/* RIGHT */
+.right {
+    flex: 1;
+    padding: 70px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    animation: slideIn 1s ease-out;
+}
+
+h1 {
+    font-size: 52px;
+    color: var(--green-dark);
+    margin-bottom: 35px;
+    border-bottom: 4px solid var(--accent);
+    display: inline-block;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+li {
+    font-size: 20px;
+    margin-bottom: 22px;
+    line-height: 1.6;
+    color: var(--text);
+}
+
+li strong {
+    color: var(--green-main);
+}
+
+/* FOOTER */
+.footer {
+    position: absolute;
+    bottom: 25px;
+    right: 70px;
+    font-size: 13px;
+    color: #777;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="slide">
+
+    <div class="left">
+        <div class="cell">
+            <div class="organelle nucleus">JĄDRO</div>
+            <div class="organelle vacuole">WAKUOLA</div>
+
+            <div class="organelle chloroplast" style="top: 300px; left: 70px;"></div>
+            <div class="organelle chloroplast" style="top: 60px; right: 90px;"></div>
+            <div class="organelle chloroplast" style="top: 210px; left: 45px;"></div>
+        </div>
+
+        <p style="margin-top:20px;color:#666;font-style:italic;">
+            Schemat komórki roślinnej
+        </p>
+    </div>
+
+    <div class="right">
+        <h1>Komórka Roślinna</h1>
+        <ul>
+            <li><strong>Ściana komórkowa</strong> – nadaje kształt i chroni komórkę.</li>
+            <li><strong>Chloroplasty</strong> – miejsce fotosyntezy.</li>
+            <li><strong>Wakuola centralna</strong> – magazyn wody i substancji.</li>
+            <li><strong>Jądro komórkowe</strong> – zawiera materiał genetyczny (DNA).</li>
+            <li><strong>Mitochondria</strong> – produkcja energii (ATP).</li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        Biologia • Prezentacja edukacyjna
+    </div>
+
+</div>
+
+</body>
+</html>
